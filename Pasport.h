@@ -32,6 +32,10 @@ public:
         visas = new std::string[visasCount]{};
     }
 
+    ~ForeignPassport() {
+        delete[] visas;
+    }
+
     void addVisa(std::string visa) {
         std::string* newVisas = new std::string[visasCount + 1]{};
         for (int i = 0; i < visasCount; ++i) {
