@@ -6,18 +6,18 @@ int main() {
 	// 1
 
 	/*Aspirant asprirant(20, "Ivan");
-	asprirant.printInfo();*/
+	std::cout << aspirant << '\n*/
 
 	// 2
 
-	/*ForeignPassport foreighPasport("Ivan", "Ivanov", "Ivanovich", "0.1.11.2008", "AA-BB-CC-DD", "RR-KK-AA-BB");
+	ForeignPassport foreighPasport("Ivan", "Ivanov", "Ivanovich", "0.1.11.2008", "AA-BB-CC-DD", "RR-KK-AA-BB");
 	foreighPasport.addVisa("Germany");
 	foreighPasport.addVisa("USA");
-	foreighPasport.printInfo();*/
+	std::cout << foreighPasport << '\n';
 
 	// 3
 
-	Car car;
+	/*Car car;
 	Bicycle bicycle;
 	Cart cart;
 	float distance = 1000;
@@ -29,7 +29,7 @@ int main() {
 	std::cout << "    " << bicycle.calculateCost(distance) << " UAN\n";
 	std::cout << "Cart:\n";
 	std::cout << "    " << cart.calculateTime(distance) << " hours\n";
-	std::cout << "    " << cart.calculateCost(distance) << " UAN\n";
+	std::cout << "    " << cart.calculateCost(distance) << " UAN\n";*/
 
 	return 0;
 }

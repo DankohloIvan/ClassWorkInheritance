@@ -8,20 +8,20 @@ protected:
 	std::string name;
 public:
 	Student() {};
-	Student(int age, std::string name) {
-		this->age = age;
-		this->name = name;
+	Student(int age, std::string name) : age(age), name(name) {
+
 	}
-	void printInfo() {
-		std::cout << "Age: " << age << '\n';
-		std::cout << "Name: " << name << '\n';
+
+	friend std::ostream& operator<<(std::ostream& os, const Aspirant& aspirant) {
+		os << "Age: " << aspirant.age << '\n'
+			<< "Name: " << aspirant.name;
+		return os;
 	}
 };
 
 class Aspirant : public Student {
 public:
-	Aspirant(int age, std::string name) {
-		this->age = age;
-		this->name = name;
+	Aspirant(int age, std::string name) : Student(age, name){
+
 	};
 };

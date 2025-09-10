@@ -6,25 +6,15 @@ class Passport {
 protected:
     std::string firstName;
     std::string lastName;
-    std::string patronymic;
+    std::string patronomic;
     std::string birthDay;
     std::string number;
 public:
     Passport() {};
-    Passport(std::string firstName, std::string lastName, std::string patronomic, std::string birthDay, std::string number) {
-        this->firstName = firstName;
-        this->lastName = lastName;
-        this->patronymic = patronymic;
-        this->birthDay = birthDay;
-        this->number = number;
-    }
-
-    void printInfo() {
-        std::cout << "Firstname: " << firstName << '\n';
-        std::cout << "Lastname: " << lastName << '\n';
-        std::cout << "Patronomic: " << patronymic << '\n';
-        std::cout << "BirthDay: " << birthDay << '\n';
-        std::cout << "Number: " << number << '\n';
+    Passport(std::string firstName, std::string lastName, std::string patronomic, std::string birthDay, std::string number) :
+        firstName(firstName), lastName(lastName), patronomic(patronomic), birthDay(birthDay), number(number)
+    {
+        
     }
 };
 
@@ -35,13 +25,9 @@ private:
     int visasCount = 0;
 public:
     ForeignPassport(std::string firstName, std::string lastName, std::string patronomic, std::string birthDay, std::string number,
-        std::string foreighNumberPassport
-        ) {
-        this->firstName = firstName;
-        this->lastName = lastName;
-        this->patronymic = patronymic;
-        this->birthDay = birthDay;
-        this->number = number;
+        std::string foreighNumberPassport) : Passport(firstName, lastName, patronomic, birthDay, number),
+        foreighNumberPassport(foreighNumberPassport)
+    {
 
         visas = new std::string[visasCount]{};
     }
@@ -53,27 +39,25 @@ public:
         }
         newVisas[visasCount] = visa;
 
+        delete[] visas;
         visas = newVisas;
         ++visasCount;
     }
 
-    void printVisas() {
-        std::cout << "Visas:\n";
-        std::cout << "    ";
-        for (int i = 0; i < visasCount; ++i) {
-            std::cout << visas[i];
-            if (i != visasCount - 1) {
-                std::cout << ", ";
+    friend std::ostream& operator<<(std::ostream& os, const ForeignPassport& foreignPassport) {
+        os 
+            << "Firstname: " << foreignPassport.firstName << '\n'
+            << "Lastname: " << foreignPassport.lastName << '\n'
+            << "Patronomic: " << foreignPassport.patronomic << '\n'
+            << "BirthDay: " << foreignPassport.birthDay << '\n'
+            << "Number: " << foreignPassport.number << '\n';
+
+        for (int i = 0; i < foreignPassport.visasCount; ++i) {
+            os << foreignPassport.visas[i];
+            if (i < foreignPassport.visasCount - 1) {
+                os << ", ";
             }
         }
-    }
-
-    void printInfo() {
-        std::cout << "Firstname: " << firstName << '\n';
-        std::cout << "Lastname: " << lastName << '\n';
-        std::cout << "Patronomic: " << patronymic << '\n';
-        std::cout << "BirthDay: " << birthDay << '\n';
-        std::cout << "Number: " << number << '\n';
-        printVisas();
+        return os;
     }
 };
